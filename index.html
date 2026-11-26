@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ankshastra · Numerology &amp; Vedic Astrology</title>
+  <title>Ankjyoti · Numerology &amp; Vedic Astrology</title>
   <meta name="description" content="Free numerology (Moolank, Bhagyank, name number) with Vedic birth chart, nakshatra, name-sound analysis and dasha timeline. Nepali and English.">
   <meta name="theme-color" content="#1b1440">
-  <meta property="og:title" content="Ankshastra · अंकशास्त्र">
+  <meta property="og:title" content="Ankjyoti · अङ्कज्योति">
   <meta property="og:description" content="Your birth number, name and stars, read together. Free, in Nepali and English.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1440'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f4a52b' font-family='serif'%3E९%3C/text%3E%3C/svg%3E">
@@ -18,9 +18,9 @@
 <body>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="Ankshastra">
+      <a class="brand" href="/" aria-label="Ankjyoti">
         <span class="brand-mark" aria-hidden="true">९</span>
-        <span><strong>Ankshastra</strong> <span class="brand-ne">अंकशास्त्र</span></span>
+        <span><strong>Ankjyoti</strong> <span class="brand-ne">अङ्कज्योति</span></span>
       </a>
       <button id="lang-toggle" class="btn ghost small" type="button" data-i18n="lang.toggle">नेपाली</button>
     </div>
@@ -37,8 +37,10 @@
     <form id="reading-form" class="card form" novalidate>
       <h2 data-i18n="f.title">Start your reading</h2>
 
-      <label for="f-name"><span data-i18n="f.name">Full name</span></label>
+      <label for="f-name"><span data-i18n="f.name">Name in English</span> <span class="muted" data-i18n="f.optional">(optional)</span></label>
       <input id="f-name" type="text" autocomplete="name" data-i18n-ph="f.name.ph">
+      <label for="f-name-ne"><span data-i18n="f.nameNe">Name in Nepali</span> <span class="muted" data-i18n="f.optional">(optional)</span></label>
+      <input id="f-name-ne" type="text" lang="ne" autocomplete="off" data-i18n-ph="f.nameNe.ph">
       <p class="hint" data-i18n="f.name.hint"></p>
 
       <div class="row">

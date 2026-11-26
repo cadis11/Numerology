@@ -1,4 +1,4 @@
-# Ankshastra · अंकशास्त्र
+# Ankjyoti · अङ्कज्योति
 
 > Working name (the generic word for numerology). Change it in `index.html`, `js/i18n.js` (`app.title`, `g.msg.subject`) and `js/config.js` (`BRAND`).
 

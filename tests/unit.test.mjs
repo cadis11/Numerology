@@ -147,3 +147,19 @@ test('compatibility returns a 0-100 score', () => {
   assert.ok(c.score >= 0 && c.score <= 100);
   assert.equal(c.moon.uncertain, true);
 });
+
+import { buildReading as _br } from '../lib/reading.js';
+test('name fields: English only, Nepali only, both, none', () => {
+  const base = { year: 1990, month: 5, day: 15, timeKnown: true, hour: 10, minute: 30, offsetHours: 5.75, lat: 28.2, lon: 83.98 };
+  const en = _br({ ...base, name: 'Ram Sharma' });
+  const ne = _br({ ...base, name: '', nameNe: 'राम शर्मा' });
+  const both = _br({ ...base, name: 'Ram Sharma', nameNe: 'राम शर्मा' });
+  const old = _br({ ...base, name: 'राम शर्मा' });   // Devanagari in the English box
+  const none = _br({ ...base, name: '' });
+  assert.ok(en.numbers.name && en.name.script === 'latin');
+  assert.ok(ne.numbers.name && ne.name.script === 'devanagari');
+  assert.equal(both.name.script, 'devanagari');          // Nepali preferred for name sound
+  assert.equal(both.latinName, 'Ram Sharma');            // English preferred for letter numbers
+  assert.equal(old.input.nameNe, 'राम शर्मा');
+  assert.equal(none.numbers.name, null);
+});

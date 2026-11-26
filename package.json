@@ -1,9 +1,9 @@
 {
-  "name": "numerology",
+  "name": "ankjyoti",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ankshastra: bilingual numerology + Vedic astrology readings. Static site, no build step.",
+  "description": "Ankjyoti: bilingual numerology + Vedic astrology readings. Static site, no build step.",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "validate:astro": "python3 tests/validate_astro.py",

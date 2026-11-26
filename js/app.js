@@ -99,7 +99,7 @@ function renderNumbers(r) {
         ${statCard(t('n.soul'), `${nm.pythagorean.soulUrge}`, esc(t('n.soul.sub')))}
         ${statCard(t('n.pers'), `${nm.pythagorean.personality}`, esc(t('n.pers.sub')))}
       </div>
-      <p class="muted">${esc(t('n.name.exp'))}${r.latinName !== r.input.name ? ` <span class="mono">${esc(r.latinName)}</span>` : ''}</p></div>` : ''}
+      <p class="muted">${esc(t('n.name.exp'))}${r.latinName && r.latinName !== r.input.nameEn ? ` <span class="mono">${esc(r.latinName)}</span>` : ''}</p></div>` : ''}
     <div class="card"><h3>${esc(t('n.cycles'))} · ${cy.forYear}</h3>
       <div class="grid">${statCard(t('n.py'), `${cy.year}`, ph(r.rulers.personalYear))}${statCard(t('n.pm'), `${cy.month}`)}${statCard(t('n.pd'), `${cy.day}`)}</div>
       <p class="muted">${esc(t('n.cycles.exp'))}</p></div>
@@ -313,13 +313,14 @@ function renderResults() {
 // ---------------------------------------------------------------- form
 function readForm() {
   const name = $('#f-name').value.trim();
+  const nameNe = $('#f-name-ne').value.trim();
   const dob = $('#f-dob').value;
   const timeKnown = !$('#f-notime').checked;
   const time = $('#f-time').value;
   const [y, m, d] = dob ? dob.split('-').map(Number) : [NaN, NaN, NaN];
   const [hh, mm] = time ? time.split(':').map(Number) : [NaN, NaN];
   return {
-    name, year: y, month: m, day: d, timeKnown,
+    name, nameNe, year: y, month: m, day: d, timeKnown,
     hour: timeKnown ? hh : 12, minute: timeKnown ? mm : 0,
     offsetHours: parseFloat($('#f-offset').value), lat: parseFloat($('#f-lat').value), lon: parseFloat($('#f-lon').value),
     place: $('#f-place').value.trim(),
@@ -353,6 +354,7 @@ function restoreInput() {
     const i = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (!i) return;
     $('#f-name').value = i.name || '';
+    $('#f-name-ne').value = i.nameNe || '';
     if (Number.isInteger(i.year)) $('#f-dob').value = `${i.year}-${String(i.month).padStart(2, '0')}-${String(i.day).padStart(2, '0')}`;
     $('#f-notime').checked = i.timeKnown === false;
     if (i.timeKnown !== false && Number.isInteger(i.hour)) $('#f-time').value = `${String(i.hour).padStart(2, '0')}:${String(i.minute).padStart(2, '0')}`;
