@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parent.parent
-shots = Path('/tmp/janmank_shots')
+shots = Path('/tmp/ankshastra_shots')
 shots.mkdir(exist_ok=True)
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '--directory', str(root)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)

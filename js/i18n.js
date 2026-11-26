@@ -8,7 +8,7 @@ const MONTHS = {
 
 const D = {
   en: {
-    'app.title': 'Janmank · Numerology & Vedic Astrology',
+    'app.title': 'Ankshastra · Numerology & Vedic Astrology',
     'app.tagline': 'Know your numbers. Know your path.',
     'hero.title': 'Your birth number, name and stars, read together',
     'hero.sub': 'Free numerology (Moolank, Bhagyank, name number) with Vedic chart, nakshatra and name-sound analysis. Nepali and English.',
@@ -98,13 +98,13 @@ const D = {
     'g.topic.career': 'Career and money', 'g.topic.relationship': 'Relationships and marriage', 'g.topic.health': 'Wellbeing (not medical advice)',
     'g.topic.name': 'Name and spelling', 'g.topic.timing': 'Timing and muhurta', 'g.topic.spiritual': 'Spiritual path',
     'g.send.wa': 'Send on WhatsApp', 'g.send.mail': 'Send by email', 'g.free': 'Free during launch.',
-    'g.msg.hello': 'Namaste, I would like a 1:1 session.', 'g.msg.subject': 'Janmank 1:1 guru request', 'g.msg.name': 'Name',
+    'g.msg.hello': 'Namaste, I would like a 1:1 session.', 'g.msg.subject': 'Ankshastra 1:1 guru request', 'g.msg.name': 'Name',
 
     'err.date': 'Please enter a valid date of birth.', 'err.time': 'Please enter your birth time or tick "I do not know".',
     'err.place': 'Please choose a place or enter latitude and longitude.', 'err.offset': 'Please enter a valid UTC offset.',
   },
   ne: {
-    'app.title': 'जन्मांक · अंकशास्त्र र वैदिक ज्योतिष',
+    'app.title': 'अंकशास्त्र · अंक र वैदिक ज्योतिष',
     'app.tagline': 'आफ्नो अङ्क चिनौं, आफ्नो बाटो बुझौं।',
     'hero.title': 'जन्मअङ्क, नाम र ग्रह-नक्षत्र, एकसाथ पढ्नुहोस्',
     'hero.sub': 'निःशुल्क अंकशास्त्र (मूलाङ्क, भाग्याङ्क, नामाङ्क), वैदिक कुण्डली, नक्षत्र र नामको ध्वनि विश्लेषण। नेपाली र अङ्ग्रेजीमा।',
@@ -194,7 +194,7 @@ const D = {
     'g.topic.career': 'करियर र धन', 'g.topic.relationship': 'सम्बन्ध र विवाह', 'g.topic.health': 'स्वास्थ्य-कल्याण (चिकित्सा सल्लाह होइन)',
     'g.topic.name': 'नाम र हिज्जे', 'g.topic.timing': 'समय र मुहूर्त', 'g.topic.spiritual': 'आध्यात्मिक मार्ग',
     'g.send.wa': 'WhatsApp मा पठाउनुहोस्', 'g.send.mail': 'इमेलबाट पठाउनुहोस्', 'g.free': 'सुरुवाती अवधिमा निःशुल्क।',
-    'g.msg.hello': 'नमस्ते, म १:१ परामर्श लिन चाहन्छु।', 'g.msg.subject': 'जन्मांक १:१ गुरु अनुरोध', 'g.msg.name': 'नाम',
+    'g.msg.hello': 'नमस्ते, म १:१ परामर्श लिन चाहन्छु।', 'g.msg.subject': 'अंकशास्त्र १:१ गुरु अनुरोध', 'g.msg.name': 'नाम',
 
     'err.date': 'कृपया सही जन्म मिति राख्नुहोस्।', 'err.time': 'कृपया जन्म समय राख्नुहोस् वा "थाहा छैन" मा टिक लगाउनुहोस्।',
     'err.place': 'कृपया स्थान छान्नुहोस् वा अक्षांश र देशान्तर राख्नुहोस्।', 'err.offset': 'कृपया सही UTC अन्तर राख्नुहोस्।',

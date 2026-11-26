@@ -1,4 +1,6 @@
-# Janmank · जन्मांक
+# Ankshastra · अंकशास्त्र
+
+> Working name (the generic word for numerology). Change it in `index.html`, `js/i18n.js` (`app.title`, `g.msg.subject`) and `js/config.js` (`BRAND`).
 
 Bilingual (Nepali / English) numerology + Vedic astrology readings. Static site, no build step, all calculation runs in the browser.
 

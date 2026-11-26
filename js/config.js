@@ -11,7 +11,7 @@
 export const CONFIG = {
   PAYWALL_ENABLED: false,
 
-  BRAND: { name: 'Janmank', nameNe: 'जन्मांक', tagline: { en: 'Know your numbers. Know your path.', ne: 'आफ्नो अङ्क चिनौं, आफ्नो बाटो बुझौं।' } },
+  BRAND: { name: 'Ankshastra', nameNe: 'अंकशास्त्र', tagline: { en: 'Know your numbers. Know your path.', ne: 'आफ्नो अङ्क चिनौं, आफ्नो बाटो बुझौं।' } },
 
   // 1:1 guru requests. Fill these in before launch; empty values fall back to a mailto draft.
   GURU: { whatsapp: '', email: 'hello@example.com' },
