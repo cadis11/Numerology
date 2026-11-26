@@ -163,3 +163,14 @@ test('name fields: English only, Nepali only, both, none', () => {
   assert.equal(old.input.nameNe, 'राम शर्मा');
   assert.equal(none.numbers.name, null);
 });
+
+import { buildForecast as _bf } from '../lib/forecast.js';
+test('forecast: every month has all life-area text in EN and NE', () => {
+  const r = _br({ year: 1990, month: 5, day: 15, timeKnown: true, hour: 10, minute: 30, offsetHours: 5.75, lat: 28.2, lon: 83.98, name: '' }, new Date('2026-11-26'));
+  for (const lang of ['en', 'ne']) {
+    const f = _bf(r, lang);
+    assert.equal(f.months.length, 12);
+    for (const m of f.months) for (const k of ['headline', 'feel', 'career', 'money', 'love', 'good', 'avoid']) assert.ok(m[k] && m[k].length > 5, `${lang} ${k}`);
+    assert.ok(f.yearTheme);
+  }
+});

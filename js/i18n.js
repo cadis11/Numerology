@@ -66,6 +66,10 @@ const D = {
     'ch.warn.notime': 'No birth time: the ascendant is skipped and the Moon position is approximate.',
     'ch.warn.nak': 'Your Moon is near a nakshatra boundary at this time, so check the birth time with family records if you can.',
     'd.mahadasha': 'Mahadasha', 'd.timemap': 'Your next 12 months', 'd.month': 'Month', 'd.period': 'Planetary period',
+    'fc.title': 'Your next 12 months: what may it feel like?', 'fc.year': 'Theme of your personal year', 'fc.best': 'Easier months for starting things', 'fc.careful': 'Months to go slower and double-check', 'fc.none': 'none stand out',
+    'fc.feel': 'How it may feel', 'fc.career': 'Career & work', 'fc.money': 'Money', 'fc.love': 'Relationships', 'fc.good': 'Good for', 'fc.avoid': 'Be careful with', 'fc.change': 'Change of season', 'fc.major': 'A new major life chapter (Mahadasha) begins around now.',
+    'fc.tone.good': 'Supportive', 'fc.tone.mixed': 'Mixed', 'fc.tone.careful': 'Go slow', 'fc.shift': 'The mood shifts from {a} to {b}.',
+    'fc.note': 'These are traditional general themes for each planet period and personal-month number. They are not a personal house-by-house prediction, and they cannot say what will definitely happen. Use them as reflection prompts and decide with care and, for big choices, with advice from someone you trust.', 'fc.tech': 'Technical table',
     'd.changed': 'sub-period changes', 'd.timemap.exp': 'Personal month number and the Mahadasha / Antardasha running in the middle of each month.',
     'd.antar': 'Sub-periods (Antardasha)', 'd.from': 'From', 'd.to': 'To', 'd.life': 'Life periods (Mahadasha)', 'd.years': 'Years',
 
@@ -165,6 +169,10 @@ const D = {
     'ch.warn.notime': 'जन्म समय नभएकाले लग्न गणना गरिएन र चन्द्रको स्थिति अनुमानित छ।',
     'ch.warn.nak': 'यस समयमा तपाईंको चन्द्रमा नक्षत्रको सिमानाको नजिक छ; सम्भव भए पारिवारिक अभिलेखबाट जन्म समय जाँच गर्नुहोस्।',
     'd.mahadasha': 'महादशा', 'd.timemap': 'तपाईंका अर्को १२ महिना', 'd.month': 'महिना', 'd.period': 'ग्रह कालखण्ड',
+    'fc.title': 'अबको १२ महिना: कस्तो अनुभूति हुन सक्छ?', 'fc.year': 'तपाईंको व्यक्तिगत वर्षको विषय', 'fc.best': 'काम सुरु गर्न सहज महिना', 'fc.careful': 'ढिलो गरी दोहोर्याएर हेर्नुपर्ने महिना', 'fc.none': 'विशेष छैन',
+    'fc.feel': 'मनको अवस्था', 'fc.career': 'करियर र काम', 'fc.money': 'धन', 'fc.love': 'सम्बन्ध', 'fc.good': 'यसका लागि राम्रो', 'fc.avoid': 'यसमा सावधान', 'fc.change': 'ऋतु परिवर्तन', 'fc.major': 'यसै बेला नयाँ ठूलो जीवन अध्याय (महादशा) सुरु हुन्छ।',
+    'fc.tone.good': 'अनुकूल', 'fc.tone.mixed': 'मिश्रित', 'fc.tone.careful': 'बिस्तारै', 'fc.shift': 'मन/परिस्थिति {a} बाट {b} तर्फ सर्छ।',
+    'fc.note': 'यी प्रत्येक ग्रह अवधि र व्यक्तिगत महिना अङ्कका परम्परागत सामान्य विषय हुन्। यो घर-घरको व्यक्तिगत भविष्यवाणी होइन, र के निश्चित हुन्छ भनेर भन्न सक्दैन। चिन्तनको सहारा मात्र मानेर, ठूला निर्णयमा विश्वासिलो मान्छेको सल्लाहसहित सावधानीले निर्णय गर्नुहोस्।', 'fc.tech': 'प्राविधिक तालिका',
     'd.changed': 'अन्तर्दशा बदलिन्छ', 'd.timemap.exp': 'प्रत्येक महिनाको व्यक्तिगत महिना अङ्क र महिनाको बीचमा चलिरहेको महादशा / अन्तर्दशा।',
     'd.antar': 'उप-कालखण्ड (अन्तर्दशा)', 'd.from': 'देखि', 'd.to': 'सम्म', 'd.life': 'जीवनका कालखण्ड (महादशा)', 'd.years': 'वर्ष',
 

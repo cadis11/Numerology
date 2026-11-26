@@ -4,6 +4,7 @@ import { startCheckout } from './payments.js';
 import { t, setLang, getLang, applyStatic, monthName } from './i18n.js';
 import { CITIES, cityLabel, findCityByLabel } from '../lib/cities.js';
 import { buildReading, buildCompatibility, validateInput, defaultOffset } from '../lib/reading.js';
+import { buildForecast } from '../lib/forecast.js';
 import { buildInsights } from '../lib/insights.js';
 import { PLANETS, RASHIS, NAKSHATRAS } from '../lib/data.js';
 import {
@@ -168,13 +169,31 @@ function renderChart(r) {
       <p class="muted">${esc(t('ch.dasha.exp'))}</p></div>` : ''}`;
 }
 
+function renderForecast(r) {
+  const f = buildForecast(r, L());
+  const mn = (x) => `${esc(monthName(x.month - 1))} ${x.year}`;
+  const list = (arr) => arr.length ? arr.map(mn).join(', ') : esc(t('fc.none'));
+  const row = (k, v) => v ? `<div class="fc-row"><span class="fc-k">${esc(t(k))}</span><span>${esc(v)}</span></div>` : '';
+  const cards = f.months.filter((m) => !m.missing).map((m, i) => `<details class="fc-month tone-${m.tone}"${i === 0 ? ' open' : ''}>
+      <summary><span class="fc-m">${esc(monthName(m.month - 1))} ${m.year}</span><span class="fc-h">${esc(m.headline)}</span><span class="fc-badge fc-${m.tone}">${esc(t('fc.tone.' + m.tone))}</span></summary>
+      ${m.change ? `<p class="fc-change"><strong>${esc(t('fc.change'))}:</strong> ${esc(t('fc.shift').replace('{a}', m.change.fromLabel).replace('{b}', m.change.toLabel))}${m.change.major ? ' ' + esc(t('fc.major')) : ''}</p>` : ''}
+      ${row('fc.feel', m.feel)}${row('fc.career', m.career)}${row('fc.money', m.money)}${row('fc.love', m.love)}${row('fc.good', m.good)}${row('fc.avoid', m.avoid)}
+    </details>`).join('');
+  return `<div class="card"><h3>${esc(t('fc.title'))}</h3>
+    ${f.yearTheme ? `<p><strong>${esc(t('fc.year'))}:</strong> ${esc(f.yearTheme)}</p>` : ''}
+    <p><strong>${esc(t('fc.best'))}:</strong> ${list(f.best)}</p>
+    <p><strong>${esc(t('fc.careful'))}:</strong> ${list(f.careful)}</p>
+    ${cards}
+    <p class="note">${esc(t('fc.note'))}</p></div>`;
+}
+
 function renderDasha(r) {
   const now = r.generatedAt;
   const md = r.current.mahadasha;
   const rows = r.chart.dasha.map((d) => `<tr class="${md && d.startMs === md.startMs ? 'now' : ''}"><td>${ph(d.lord)}</td><td>${d.years}</td><td>${fmtDate(d.startMs)}</td><td>${fmtDate(d.endMs)}</td></tr>`).join('');
   const ads = md ? md.antardashas.map((a) => `<tr class="${now >= a.startMs && now < a.endMs ? 'now' : ''}"><td>${ph(a.lord)}</td><td>${fmtDate(a.startMs)}</td><td>${fmtDate(a.endMs)}</td></tr>`).join('') : '';
   const tm = r.timeMap.map((m) => `<tr class="${m.changed ? 'changed' : ''}"><td>${esc(monthName(m.month - 1))} ${m.year}</td><td>${m.personalMonth}</td><td>${m.mahadasha ? ph(m.mahadasha) : '—'} / ${m.antardasha ? ph(m.antardasha) : '—'}</td><td>${m.changed ? '↻ ' + esc(t('d.changed')) : ''}</td></tr>`).join('');
-  return `<div class="card"><h3>${esc(t('d.timemap'))}</h3>
+  return `${renderForecast(r)}<div class="card"><h3>${esc(t('fc.tech'))} · ${esc(t('d.timemap'))}</h3>
       <div class="scroll"><table class="tbl"><thead><tr><th>${esc(t('d.month'))}</th><th>${esc(t('n.pm'))}</th><th>${esc(t('d.period'))}</th><th></th></tr></thead><tbody>${tm}</tbody></table></div>
       <p class="muted">${esc(t('d.timemap.exp'))}</p></div>
     ${md ? `<div class="card"><h3>${esc(t('d.antar'))} · ${ph(md.lord)}</h3>
