@@ -174,3 +174,20 @@ test('forecast: every month has all life-area text in EN and NE', () => {
     assert.ok(f.yearTheme);
   }
 });
+
+test('chart has all nine planets, houses 1-12, and house-based forecast works with and without birth time', () => {
+  for (const known of [true, false]) {
+    const r = _br({ year: 1997, month: 12, day: 31, timeKnown: known, hour: 4, minute: 0, offsetHours: 5.75, lat: 28.21, lon: 83.99, name: '' }, new Date('2026-11-26'));
+    assert.deepEqual(Object.keys(r.chart.planets).sort(), ['jupiter', 'ketu', 'mars', 'mercury', 'moon', 'rahu', 'saturn', 'sun', 'venus']);
+    for (const p of Object.values(r.chart.planets)) assert.ok(p.house >= 1 && p.house <= 12);
+    const diff = Math.abs(((r.chart.planets.rahu.longitude - r.chart.planets.ketu.longitude + 540) % 360) - 180);
+    assert.ok(Math.abs(diff - 180) < 1e-6);                  // Rahu and Ketu exactly opposite
+    assert.equal(r.chart.houseBasis, known ? 'lagna' : 'moon');
+    for (const lang of ['en', 'ne']) {
+      const f = _bf(r, lang);
+      assert.ok(f.career.fields.length >= 1 && f.career.route);
+      assert.equal(f.decisions.length, 8);
+      for (const m of f.months) assert.ok(m.why && m.areaText.length >= 1);
+    }
+  }
+});

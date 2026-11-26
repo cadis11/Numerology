@@ -133,11 +133,12 @@ function renderName(r) {
 
 const SOUTH_LAYOUT = [[11, 0, 1, 2], [10, null, null, 3], [9, null, null, 4], [8, 7, 6, 5]];
 
+const PLANET_SHORT = { sun: { en: 'Su', ne: 'सू' }, moon: { en: 'Mo', ne: 'चं' }, mars: { en: 'Ma', ne: 'मं' }, mercury: { en: 'Me', ne: 'बु' }, jupiter: { en: 'Ju', ne: 'गु' }, venus: { en: 'Ve', ne: 'शु' }, saturn: { en: 'Sa', ne: 'श' }, rahu: { en: 'Ra', ne: 'रा' }, ketu: { en: 'Ke', ne: 'के' } };
 function southChart(c) {
   const mark = {};
   const add = (rashi, label) => { (mark[rashi] = mark[rashi] || []).push(label); };
   if (c.ascendant) add(c.ascendant.rashi, t('ch.asc.short'));
-  add(c.sun.rashi, t('ch.sun.short')); add(c.moon.rashi, t('ch.moon.short'));
+  for (const [n, p] of Object.entries(c.planets)) add(p.rashi, `${PLANET_SHORT[n][L()]}${p.retro && n !== 'rahu' && n !== 'ketu' ? '*' : ''}`);
   let cells = '';
   SOUTH_LAYOUT.forEach((row, ri) => row.forEach((r, ci) => {
     if (r === null) { if (ri === 1 && ci === 1) cells += `<div class="sc-center"><span>${esc(t('ch.center'))}</span></div>`; return; }
@@ -157,12 +158,11 @@ function renderChart(r) {
       ${southChart(c)}
       <div class="scroll"><table class="tbl"><thead><tr><th></th><th>${esc(t('ch.sign'))}</th><th>${esc(t('ch.degree'))}</th><th>${esc(t('ch.house'))}</th><th>${esc(t('nm.lord'))}</th></tr></thead><tbody>
         ${c.ascendant ? row(t('c.asc'), c.ascendant.rashi, c.ascendant.degreeInSign, 1, ph(c.ascendantLord)) : ''}
-        ${row(t('ch.sun'), c.sun.rashi, c.sun.degreeInSign, c.sun.house, ph(RASHIS[c.sun.rashi].lord))}
-        ${row(t('ch.moon'), c.moon.rashi, c.moon.degreeInSign, c.moon.house, ph(RASHIS[c.moon.rashi].lord))}
+        ${Object.entries(c.planets).map(([n, p]) => row(pl(n) + (p.retro && n !== 'rahu' && n !== 'ketu' ? ' (' + t('ch.retro') + ')' : '') + (p.dignity ? ' · ' + t('ch.dig.' + p.dignity) : ''), p.rashi, p.degreeInSign, p.house, ph(RASHIS[p.rashi].lord))).join('')}
       </tbody></table></div>
       <div class="grid">${statCard(t('c.nakshatra'), esc(c.moon.nakshatra[L()]), `${esc(t('c.pada'))} ${c.moon.pada} · ${ph(c.moon.nakshatra.lord)}`)}</div>
       ${warn.map((w) => `<p class="note">${esc(w)}</p>`).join('')}
-      <p class="muted">${esc(t('ch.method'))} ${c.ayanamsa.toFixed(2)}°</p></div>
+      <p class="muted">${esc(t('ch.method'))} ${c.ayanamsa.toFixed(2)}° · ${esc(t('ch.nodes.note'))}</p></div>
     ${md ? `<div class="card"><h3>${esc(t('c.nowperiod'))}</h3>
       <p><strong>${ph(md.lord)}</strong> ${esc(t('d.mahadasha'))} · ${fmtDate(md.startMs)} – ${fmtDate(md.endMs)}</p>
       ${ad ? `<p>${esc(t('c.sub'))}: <strong>${ph(ad.lord)}</strong> · ${fmtDate(ad.startMs)} – ${fmtDate(ad.endMs)}</p>` : ''}
@@ -177,9 +177,21 @@ function renderForecast(r) {
   const cards = f.months.filter((m) => !m.missing).map((m, i) => `<details class="fc-month tone-${m.tone}"${i === 0 ? ' open' : ''}>
       <summary><span class="fc-m">${esc(monthName(m.month - 1))} ${m.year}</span><span class="fc-h">${esc(m.headline)}</span><span class="fc-badge fc-${m.tone}">${esc(t('fc.tone.' + m.tone))}</span></summary>
       ${m.change ? `<p class="fc-change"><strong>${esc(t('fc.change'))}:</strong> ${esc(t('fc.shift').replace('{a}', m.change.fromLabel).replace('{b}', m.change.toLabel))}${m.change.major ? ' ' + esc(t('fc.major')) : ''}</p>` : ''}
+      ${row('fc.why', m.why)}
+      ${m.areaText.length ? `<div class="fc-row"><span class="fc-k">${esc(t('fc.areas'))}</span>${m.areaText.map((a) => `<span>${esc(a.text)}</span>`).join('')}</div>` : ''}
+      ${m.backdrop ? row('fc.back', m.backdrop) : ''}
       ${row('fc.feel', m.feel)}${row('fc.career', m.career)}${row('fc.money', m.money)}${row('fc.love', m.love)}${row('fc.good', m.good)}${row('fc.avoid', m.avoid)}
     </details>`).join('');
-  return `<div class="card"><h3>${esc(t('fc.title'))}</h3>
+  const cr = f.career;
+  const careerCard = `<div class="card"><h3>${esc(t('fc.career.title'))}</h3>
+    <p>${esc(t('fc.career.sign').replace('{sign}', cr.sign).replace('{lord}', pl(cr.lord)).replace('{h}', cr.lordHouse).replace('{route}', cr.route))}</p>
+    ${cr.inTenth.length ? `<p>${esc(t('fc.career.in10').replace('{list}', cr.inTenth.map(pl).join(', ')))}</p>` : ''}
+    <h4>${esc(t('fc.career.fields'))}</h4><ul>${cr.fields.map((x) => `<li><strong>${esc(pl(x.planet))}:</strong> ${esc(x.text)}</li>`).join('')}</ul>
+    <p class="muted">${esc(t('fc.career.tip'))}</p></div>`;
+  const decCard = `<div class="card"><h3>${esc(t('fc.dec.title'))}</h3>
+    ${f.decisions.map((d) => `<div class="fc-row"><span class="fc-k">${esc(d.name)}</span><span>${d.months.length ? d.months.map(mn).join(', ') : esc(t('fc.dec.none'))}</span></div>`).join('')}</div>`;
+  const nobt = !r.chart.ascendant ? `<p class="note">${esc(t('fc.nobirthtime'))}</p>` : '';
+  return `${careerCard}${decCard}<div class="card"><h3>${esc(t('fc.title'))}</h3>${nobt}
     ${f.yearTheme ? `<p><strong>${esc(t('fc.year'))}:</strong> ${esc(f.yearTheme)}</p>` : ''}
     <p><strong>${esc(t('fc.best'))}:</strong> ${list(f.best)}</p>
     <p><strong>${esc(t('fc.careful'))}:</strong> ${list(f.careful)}</p>
