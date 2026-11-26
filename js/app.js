@@ -7,6 +7,8 @@ import { buildReading, buildCompatibility, validateInput, defaultOffset } from '
 import { DISTRICTS, districtLabel, findDistrictByLabel } from '../lib/districts.js';
 import { adToBs, bsToAd, bsDaysInMonth, isValidBs, BS_MONTHS, BS_MIN, BS_MAX } from '../lib/bs.js';
 import { buildForecast } from '../lib/forecast.js';
+import { PLANET_BY_NUMBER } from '../lib/numerology.js';
+import { KINDS, analyzeLifeNumber, personFromReading } from '../lib/lifenum.js';
 import { buildInsights } from '../lib/insights.js';
 import { PLANETS, RASHIS, NAKSHATRAS } from '../lib/data.js';
 import {
@@ -17,9 +19,9 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SAVE_KEY = 'jm_last_input';
 
-const TABS = ['overview', 'numbers', 'name', 'chart', 'dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru'];
+const TABS = ['overview', 'numbers', 'name', 'lifenum', 'chart', 'dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru'];
 
-const state = { reading: null, tab: 'overview', lastInput: null, compat: null };
+const state = { reading: null, tab: 'overview', lastInput: null, compat: null, lifenum: null };
 
 const L = () => getLang();
 const pl = (p) => PLANETS[p][L()];
@@ -314,11 +316,52 @@ function renderGuru(r) {
     </form>`;
 }
 
+
+function lifenumCard(k, a) {
+  if (!a.ok) return `<div class="card"><h3>${esc(t(`ln.${k}`))}</h3><p class="note">${esc(t(`ln.err.${a.error}`))}</p></div>`;
+  const c = a.corrections;
+  const rel = a.relations.map((x) => `<li>${esc(t(`ln.who.${x.who}`))}: ${ph(x.planet)} (${x.number}) → ${esc(t(`rel.${x.relation}`))}</li>`).join('');
+  const picks = (o) => o.picks.map((p) => {
+    const lead = o.type === 'lastDigit' ? `<strong>${p.digit}</strong>` : o.type === 'suffix' ? `<strong>${esc(a.main)}${p.letter}</strong>` : '';
+    return `<li>${lead ? lead + ' ' + esc(t('ln.fix.root')) + ' ' : ''}<strong>${p.root}</strong> ${ph(PLANET_BY_NUMBER[p.root])}</li>`;
+  }).join('');
+  const opts = c.options.map((o) => {
+    if (o.type === 'choose' && k === 'vehicle') return `<p>${esc(t('ln.fix.vehicle'))}</p><ul class="chips">${picks(o)}</ul>`;
+    return `<p>${esc(t(`ln.fix.${o.type === 'lastDigit' ? 'lastDigit' : o.type === 'suffix' ? 'suffix' : 'choose'}`))}</p><ul class="chips">${picks(o)}</ul>`;
+  }).join('');
+  const fix = c.needed ? `${opts}
+      <p><strong>${esc(t('ln.remedy'))}</strong>: ${ph(c.remedy.planet)} · ${esc(t('ln.color'))}: ${esc(c.remedy.colors[L()])} · ${esc(t('ln.day'))}: ${esc(c.remedy.day[L()])}<br>${esc(t('ln.mantra'))}: ${esc(L() === 'ne' ? c.remedy.mantra : c.remedy.mantraLat)}</p>`
+    : `<p>${esc(t('ln.fix.ok'))}</p>`;
+  return `<div class="card ln-card ln-${a.verdict}">
+    <h3>${esc(t(`ln.${k}`))}: <span class="mono">${esc(a.input)}</span></h3>
+    <div class="ln-badge ln-b-${a.verdict}">${esc(t(`ln.verdict.${a.verdict}`))}</div>
+    <p>${esc(t('ln.total'))} <strong>${a.total}</strong> → ${esc(t('ln.root'))} <strong>${a.root}</strong> · ${ph(a.planet)}${a.letters ? ` <span class="muted">(${esc(t('ln.letters'))}: ${esc(a.letters)})</span>` : ''}</p>
+    <h4>${esc(t('ln.vs'))}</h4><ul>${rel}</ul>
+    ${a.notes.map((n) => `<p class="muted">${esc(n[L()])}</p>`).join('')}
+    <h4>${esc(t('ln.fix'))}</h4>
+    <p class="muted">${esc(t('ln.targets'))}: ${c.targets.map((x) => `<strong>${x.root}</strong> ${ph(x.planet)}`).join(' · ')}</p>
+    ${fix}
+  </div>`;
+}
+
+function renderLifenum(r) {
+  const saved = state.lifenum || {};
+  const person = personFromReading(r);
+  const cards = KINDS.filter((k) => (saved[k] || '').trim()).map((k) => lifenumCard(k, analyzeLifeNumber(k, saved[k], person))).join('');
+  const fields = KINDS.map((k) => `<label>${esc(t(`ln.${k}`))}<input type="text" id="ln-${k}" inputmode="${k === 'mobile' ? 'tel' : 'text'}" autocomplete="off" maxlength="30" value="${esc(saved[k] || '')}" placeholder="${esc(t(`ln.ph.${k}`))}"></label>`).join('');
+  return `<form class="card" id="ln-form" novalidate>
+      <h3>${esc(t('ln.title'))}</h3><p class="muted">${esc(t('ln.intro'))}</p>
+      ${fields}
+      <button class="btn" type="submit">${esc(t('ln.go'))}</button>
+      <p class="muted">🔒 ${esc(t('ln.privacy'))}</p>
+    </form>${cards}<p class="muted">${esc(t('ln.note'))}</p>`;
+}
+
 // ---------------------------------------------------------------- results shell
 const RENDER = {
   overview: renderOverview, numbers: renderNumbers, name: renderName, chart: renderChart,
   dasha: renderDasha, deep: renderDeep, loshu: renderLoshu, remedies: renderRemedies,
-  compat: renderCompat, guru: renderGuru,
+  compat: renderCompat, guru: renderGuru, lifenum: renderLifenum,
 };
 
 function placeText(i) {
@@ -493,6 +536,7 @@ function onSubmit(ev) {
   saveInput(input);
   state.lastInput = input;
   state.compat = null;
+  state.lifenum = null;
   state.reading = buildReading(input, new Date());
   state.tab = 'overview';
   renderResults();
@@ -527,6 +571,12 @@ function onResultsSubmit(ev) {
     const b = { year: y, month: m, day: d, hour: hh, minute: mm, timeKnown: Boolean(time), offsetHours: a.offsetHours };
     state.compat = buildCompatibility(a, b);
     renderResults();
+  }
+  if (form.id === 'ln-form') {
+    ev.preventDefault();
+    state.lifenum = Object.fromEntries(KINDS.map((k) => [k, ($(`#ln-${k}`).value || '').slice(0, 30)]));
+    renderResults();
+    return;
   }
   if (form.id === 'guru-form') {
     ev.preventDefault();

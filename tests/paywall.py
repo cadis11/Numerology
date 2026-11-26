@@ -19,9 +19,10 @@ def run(enabled):
             pg.route('**/js/config.js', patch)
         pg.goto('http://localhost:8768/index.html')
         pg.fill('#f-dob', '1990-06-15'); pg.fill('#f-time', '08:30')
+        pg.fill('#f-place', 'Kathmandu (NP)'); pg.dispatch_event('#f-place', 'change')
         pg.click('button[type=submit]'); pg.wait_for_selector('.tabs')
         res = {}
-        for t in ['overview', 'numbers', 'name', 'chart', 'dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru']:
+        for t in ['overview', 'numbers', 'name', 'lifenum', 'chart', 'dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru']:
             pg.click(f'.tab[data-tab={t}]')
             res[t] = pg.locator(f'.panel[data-panel={t}] .lock').count() > 0
         b.close()
@@ -31,7 +32,7 @@ try:
 finally:
     srv.terminate()
 free = ['overview', 'numbers', 'name', 'chart']
-locked = ['dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru']
+locked = ['lifenum', 'dasha', 'deep', 'loshu', 'remedies', 'compat', 'guru']
 for t in off:
     if off[t]: bad.append(f'default mode: {t} is locked')
 for t in free:

@@ -31,6 +31,7 @@ export const CONFIG = {
     overview: 'free',
     numbers: 'free',
     name: 'free',
+    lifenum: 'deep',
     chart: 'free',
     dasha: 'deep',
     deep: 'deep',
