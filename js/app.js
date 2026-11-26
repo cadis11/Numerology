@@ -329,10 +329,14 @@ function bornLine(r) {
   const i = r.input; const b = adToBs(i.year, i.month, i.day);
   return `<div class="muted">${esc(t('r.born'))}: ${esc(adText({ year: i.year, month: i.month, day: i.day }))} AD${b ? ' · ' + esc(bsText(b)) + ' BS' : ''}</div>${placeText(i) ? `<div class="muted">${esc(placeText(i))}</div>` : ''}`;
 }
+function syncHeaderHeight() {
+  const h = document.querySelector('.site-header');
+  if (h) document.documentElement.style.setProperty('--header-h', `${Math.round(h.getBoundingClientRect().height)}px`);
+}
 function renderResults() {
   const r = state.reading;
   const box = $('#results');
-  if (!r) { box.hidden = true; box.innerHTML = ''; return; }
+  if (!r) { box.hidden = true; box.innerHTML = ''; afterRender(); return; }
   box.hidden = false;
   const tabs = TABS.map((id) => {
     const st = featureState(id);
@@ -349,6 +353,13 @@ function renderResults() {
       <div class="head-actions">${printBtn}<button class="btn ghost" data-action="reset">${esc(t('r.new'))}</button></div></div>
     <nav class="tabs" role="tablist" aria-label="${esc(t('r.sections'))}">${tabs}</nav>${panels}
     <p class="disclaimer">${esc(DISCLAIMER[L()])}</p>`;
+  afterRender();
+}
+function afterRender() {
+  $('#main').classList.toggle('has-results', Boolean(state.reading));
+  const tabs = $('#results .tabs'); const active = tabs && tabs.querySelector('.tab.active');
+  if (tabs && active) tabs.scrollLeft = Math.max(0, active.offsetLeft - (tabs.clientWidth - active.offsetWidth) / 2);
+  syncHeaderHeight();
 }
 
 // ---------------------------------------------------------------- AD / BS date input
@@ -491,7 +502,12 @@ function onSubmit(ev) {
 // ---------------------------------------------------------------- events
 function onResultsClick(ev) {
   const tab = ev.target.closest('[data-tab]');
-  if (tab) { state.tab = tab.dataset.tab; renderResults(); return; }
+  if (tab) {
+    state.tab = tab.dataset.tab; renderResults();
+    const top = $('#results').getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 57) - 8;
+    if (window.scrollY > top) window.scrollTo({ top, behavior: 'auto' });
+    return;
+  }
   const act = ev.target.closest('[data-action]');
   if (!act) return;
   if (act.dataset.action === 'print') window.print();
@@ -539,6 +555,9 @@ function rerenderAll() {
 
 function init() {
   applyStatic();
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(document.querySelector('.site-header'));
+  window.addEventListener('resize', syncHeaderHeight);
   populateCities();
   fillBsMonths(); fillBsDays();
   restoreInput();
