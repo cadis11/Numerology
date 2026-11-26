@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Janmank · Numerology &amp; Vedic Astrology</title>
+  <meta name="description" content="Free numerology (Moolank, Bhagyank, name number) with Vedic birth chart, nakshatra, name-sound analysis and dasha timeline. Nepali and English.">
+  <meta name="theme-color" content="#1b1440">
+  <meta property="og:title" content="Janmank · जन्मांक">
+  <meta property="og:description" content="Your birth number, name and stars, read together. Free, in Nepali and English.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1440'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f4a52b' font-family='serif'%3E९%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Janmank">
+        <span class="brand-mark" aria-hidden="true">९</span>
+        <span><strong>Janmank</strong> <span class="brand-ne">जन्मांक</span></span>
+      </a>
+      <button id="lang-toggle" class="btn ghost small" type="button" data-i18n="lang.toggle">नेपाली</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow" data-i18n="app.tagline">Know your numbers. Know your path.</p>
+      <h1 data-i18n="hero.title">Your birth number, name and stars, read together</h1>
+      <p class="lead" data-i18n="hero.sub"></p>
+      <p class="privacy" data-i18n="hero.privacy"></p>
+    </section>
+
+    <form id="reading-form" class="card form" novalidate>
+      <h2 data-i18n="f.title">Start your reading</h2>
+
+      <label for="f-name"><span data-i18n="f.name">Full name</span></label>
+      <input id="f-name" type="text" autocomplete="name" data-i18n-ph="f.name.ph">
+      <p class="hint" data-i18n="f.name.hint"></p>
+
+      <div class="row">
+        <div>
+          <label for="f-dob"><span data-i18n="f.dob">Date of birth (AD)</span></label>
+          <input id="f-dob" type="date" required min="1800-01-01" max="2100-12-31">
+        </div>
+        <div>
+          <label for="f-time"><span data-i18n="f.time">Time of birth</span></label>
+          <input id="f-time" type="time">
+        </div>
+      </div>
+      <label class="check"><input id="f-notime" type="checkbox"> <span data-i18n="f.notime">I do not know my birth time</span></label>
+
+      <label for="f-place"><span data-i18n="f.place">Place of birth</span></label>
+      <input id="f-place" type="text" list="cities" autocomplete="off" data-i18n-ph="f.place.ph">
+      <datalist id="cities"></datalist>
+
+      <details class="adv">
+        <summary data-i18n="f.advanced">Other place or custom values</summary>
+        <div class="row3">
+          <div><label for="f-offset"><span data-i18n="f.offset">UTC offset</span></label><input id="f-offset" type="number" step="0.25" inputmode="decimal"></div>
+          <div><label for="f-lat"><span data-i18n="f.lat">Latitude</span></label><input id="f-lat" type="number" step="0.0001" inputmode="decimal"></div>
+          <div><label for="f-lon"><span data-i18n="f.lon">Longitude</span></label><input id="f-lon" type="number" step="0.0001" inputmode="decimal"></div>
+        </div>
+        <p class="hint" data-i18n="f.offset.hint"></p>
+      </details>
+
+      <p id="form-errors" class="error" role="alert" hidden></p>
+      <button class="btn big" type="submit" data-i18n="f.submit">Show my reading</button>
+    </form>
+
+    <section class="how" aria-label="Plans">
+      <div class="card mini"><h3 data-i18n="how.1.t"></h3><p data-i18n="how.1.d"></p></div>
+      <div class="card mini"><h3 data-i18n="how.2.t"></h3><p data-i18n="how.2.d"></p></div>
+      <div class="card mini"><h3 data-i18n="how.3.t"></h3><p data-i18n="how.3.d"></p></div>
+    </section>
+
+    <section id="results" hidden aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><span data-i18n="foot.free"></span> <span data-i18n="foot.privacy"></span></p>
+      <p><button id="clear-saved" class="linklike" type="button" data-i18n="foot.clear">Clear saved details on this device</button></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

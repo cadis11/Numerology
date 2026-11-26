@@ -1,0 +1,224 @@
+// UI strings (English / Nepali). Nepali wording is a first draft for the Nepali editor to review.
+const LANG_KEY = 'jm_lang';
+
+const MONTHS = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  ne: ['जनवरी', 'फेब्रुअरी', 'मार्च', 'अप्रिल', 'मे', 'जुन', 'जुलाई', 'अगस्ट', 'सेप्टेम्बर', 'अक्टोबर', 'नोभेम्बर', 'डिसेम्बर'],
+};
+
+const D = {
+  en: {
+    'app.title': 'Janmank · Numerology & Vedic Astrology',
+    'app.tagline': 'Know your numbers. Know your path.',
+    'hero.title': 'Your birth number, name and stars, read together',
+    'hero.sub': 'Free numerology (Moolank, Bhagyank, name number) with Vedic chart, nakshatra and name-sound analysis. Nepali and English.',
+    'hero.privacy': 'Your details are calculated on your device and are not sent anywhere.',
+    'f.title': 'Start your reading',
+    'f.name': 'Full name',
+    'f.name.ph': 'English or नेपाली (e.g. Ram Sharma / राम शर्मा)',
+    'f.name.hint': 'Devanagari gives the most exact name-sound result.',
+    'f.dob': 'Date of birth (AD)',
+    'f.time': 'Time of birth',
+    'f.notime': 'I do not know my birth time',
+    'f.place': 'Place of birth',
+    'f.place.ph': 'Start typing a city',
+    'f.advanced': 'Other place or custom values',
+    'f.offset': 'UTC offset (hours, e.g. 5.75)',
+    'f.lat': 'Latitude',
+    'f.lon': 'Longitude (east +)',
+    'f.submit': 'Show my reading',
+    'f.offset.hint': 'Nepal used UTC+5:30 before 1986 and UTC+5:45 after. Daylight saving is not applied automatically; adjust the offset if it applied at your birth.',
+    'how.1.t': 'Free reading', 'how.1.d': 'Birth numbers, name number, Moon sign, nakshatra and your current period.',
+    'how.2.t': 'Deep reading', 'how.2.d': 'Cross-system insights, 12-month time map, Lo Shu grid, remedies and compatibility.',
+    'how.3.t': '1:1 Guru', 'how.3.d': 'Send your reading to a real guru for a personal session.',
+    'foot.free': 'Everything is free during launch.',
+    'foot.privacy': 'Calculations run in your browser. Nothing is uploaded.',
+    'foot.clear': 'Clear saved details on this device',
+    'lang.toggle': 'नेपाली',
+
+    'tab.overview': 'Overview', 'tab.numbers': 'Numbers', 'tab.name': 'Name', 'tab.chart': 'Chart', 'tab.dasha': 'Time map',
+    'tab.deep': 'Deep reading', 'tab.loshu': 'Lo Shu', 'tab.remedies': 'Remedies', 'tab.compat': 'Compatibility', 'tab.guru': '1:1 Guru',
+    'r.for': 'Reading for', 'r.you': 'You', 'r.new': 'New reading', 'r.print': 'Save / print PDF', 'r.sections': 'Reading sections',
+
+    'badge.launch': 'Free during launch', 'badge.launch.tip': 'This is part of the Deep tier, free for a limited time.',
+    'lock.title': 'This is part of a paid reading', 'lock.body': 'Unlock with:', 'lock.cta': 'Unlock',
+
+    'o.headline': 'Your headline', 'o.next': 'Open the other tabs for the full reading. Tabs marked ✨ are deeper layers that are free during launch.',
+    'n.moolank': 'Moolank', 'n.bhagyank': 'Bhagyank', 'n.namank': 'Name number', 'n.lifepath': 'Life path', 'n.lifepath.sub': 'Pythagorean',
+    'n.moolank.exp': 'Birth-day number: how you are, your core nature.',
+    'n.bhagyank.exp': 'Full-date number: where life tends to lead you.',
+    'n.namegroup': 'Your name numbers', 'n.namank.chaldean': 'Name number (Chaldean)', 'n.namank.pyth': 'Name number (Pythagorean)',
+    'n.soul': 'Soul urge', 'n.soul.sub': 'From the vowels', 'n.pers': 'Personality', 'n.pers.sub': 'From the consonants',
+    'n.name.exp': 'Chaldean is used in Indian numerology; Pythagorean is the Western system. Letters used:',
+    'n.cycles': 'Your cycles', 'n.py': 'Personal year', 'n.pm': 'Personal month', 'n.pd': 'Personal day',
+    'n.cycles.exp': 'Cycles move from 1 to 9. Use them as a rhythm for planning, not as fixed predictions.',
+    'n.special': 'Special numbers in your reading',
+    'p.strengths': 'Strengths', 'p.watch': 'Watch for', 'p.careers': 'Suited fields',
+
+    'c.moonsign': 'Moon sign', 'c.nakshatra': 'Nakshatra', 'c.pada': 'Pada', 'c.asc': 'Ascendant (Lagna)',
+    'c.nowperiod': 'Current period', 'c.sub': 'Sub-period', 'c.approx': 'approximate', 'c.needtime': 'needs birth time',
+    'ch.title': 'Your birth chart (Lahiri, whole-sign)', 'ch.sign': 'Sign', 'ch.degree': 'Degree', 'ch.house': 'House',
+    'ch.sun': 'Sun', 'ch.moon': 'Moon', 'ch.asc.short': 'Asc', 'ch.sun.short': 'Su', 'ch.moon.short': 'Mo', 'ch.center': 'Rashi',
+    'ch.method': 'Sidereal positions, Lahiri ayanamsa', 'ch.dasha.exp': 'Vimshottari dasha: a 120-year planetary period system counted from your Moon nakshatra.',
+    'ch.warn.notime': 'No birth time: the ascendant is skipped and the Moon position is approximate.',
+    'ch.warn.nak': 'Your Moon is near a nakshatra boundary at this time, so check the birth time with family records if you can.',
+    'd.mahadasha': 'Mahadasha', 'd.timemap': 'Your next 12 months', 'd.month': 'Month', 'd.period': 'Planetary period',
+    'd.changed': 'sub-period changes', 'd.timemap.exp': 'Personal month number and the Mahadasha / Antardasha running in the middle of each month.',
+    'd.antar': 'Sub-periods (Antardasha)', 'd.from': 'From', 'd.to': 'To', 'd.life': 'Life periods (Mahadasha)', 'd.years': 'Years',
+
+    'nm.none': 'Add your name to see the name-sound analysis.', 'nm.first': 'First sound of your name', 'nm.sound': 'Sound', 'nm.lord': 'Lord',
+    'nm.nomatch': 'This first sound is not part of the traditional 108-syllable table.',
+    'nm.ambig': 'Latin spelling can mean more than one sound (for example soft vs hard t, d, n). Enter the name in Devanagari for an exact result.',
+    'nm.tip.dev': 'Tip: Devanagari input gives the most precise match.',
+    'nm.match.yes': 'Your name starts with a sound of your own birth nakshatra.',
+    'nm.match.no': 'Your name does not start with a sound of your birth nakshatra. That is common; use it as one lens only.',
+    'nm.breakdown': 'Sound by sound', 'nm.breakdown.exp': 'Traditionally only the first sound decides the name-nakshatra. Later sounds are shown for interest.',
+
+    'x.tally': 'Which planets speak loudest', 'x.tally.exp': 'Counts how often each planet rules one of your numbers, your Moon nakshatra, your ascendant or your current Mahadasha.',
+    'x.note': 'Insights are generated by transparent rules from your own numbers and chart. Treat them as reflection prompts.',
+
+    'ls.title': 'Your Lo Shu grid', 'ls.exp': 'Digits from your birth date plus Moolank and Bhagyank are placed on the 3x3 grid.',
+    'ls.missing': 'Missing numbers', 'ls.none': 'No numbers are missing.', 'ls.missing.exp': 'A missing number points to a quality that is worth developing consciously, not a flaw.',
+    'ls.repeated': 'Strongly repeated numbers', 'ls.lines': 'Complete lines', 'ls.nolines': 'No full line is complete in your grid.',
+
+    'rm.intro': 'Traditional, optional suggestions for the planets that matter most in your reading.',
+    'rm.day': 'Day', 'rm.colors': 'Colours', 'rm.mantra': 'Mantra', 'rm.daan': 'Charity (daan)', 'rm.rudraksha': 'Rudraksha', 'rm.mukhi': 'mukhi', 'rm.gem': 'Gemstone',
+    'rm.shop': 'Visit the Rudraksha shop',
+
+    'cp.title': 'Compare with another person', 'cp.intro': 'Enter their date of birth. Birth time makes the Moon sign more exact.',
+    'cp.go': 'Compare', 'cp.result': 'Compatibility', 'cp.uncertain': 'Birth time missing for one person, so the Moon sign comparison may shift.',
+    'cp.exp': 'A simplified score from number-planet friendship and Moon-sign distance. Full Ashtakoota matching needs a guru.',
+    'cp.rel.same': 'same sign', 'cp.rel.adjacent': 'neighbouring signs (mixed)', 'cp.rel.good': 'supportive angle', 'cp.rel.neutral': 'neutral angle',
+    'cp.rel.excellent': 'very harmonious angle', 'cp.rel.challenging': 'challenging angle', 'cp.rel.opposite': 'opposite signs (magnetic, needs balance)',
+    'rel.same': 'same planet', 'rel.friend': 'friendly', 'rel.neutral': 'neutral', 'rel.enemy': 'opposing',
+
+    'g.title': 'Talk to a real guru (1:1)', 'g.intro': 'Send your reading to a guru for a personal session. Tell us what you want to explore.',
+    'g.topic': 'Topic', 'g.when': 'Preferred time', 'g.when.ph': 'e.g. weekends, evening Nepal time', 'g.contact': 'Your contact (phone / email)', 'g.contact.ph': 'How should we reach you?',
+    'g.question': 'Your question',
+    'g.topic.career': 'Career and money', 'g.topic.relationship': 'Relationships and marriage', 'g.topic.health': 'Wellbeing (not medical advice)',
+    'g.topic.name': 'Name and spelling', 'g.topic.timing': 'Timing and muhurta', 'g.topic.spiritual': 'Spiritual path',
+    'g.send.wa': 'Send on WhatsApp', 'g.send.mail': 'Send by email', 'g.free': 'Free during launch.',
+    'g.msg.hello': 'Namaste, I would like a 1:1 session.', 'g.msg.subject': 'Janmank 1:1 guru request', 'g.msg.name': 'Name',
+
+    'err.date': 'Please enter a valid date of birth.', 'err.time': 'Please enter your birth time or tick "I do not know".',
+    'err.place': 'Please choose a place or enter latitude and longitude.', 'err.offset': 'Please enter a valid UTC offset.',
+  },
+  ne: {
+    'app.title': 'जन्मांक · अंकशास्त्र र वैदिक ज्योतिष',
+    'app.tagline': 'आफ्नो अङ्क चिनौं, आफ्नो बाटो बुझौं।',
+    'hero.title': 'जन्मअङ्क, नाम र ग्रह-नक्षत्र, एकसाथ पढ्नुहोस्',
+    'hero.sub': 'निःशुल्क अंकशास्त्र (मूलाङ्क, भाग्याङ्क, नामाङ्क), वैदिक कुण्डली, नक्षत्र र नामको ध्वनि विश्लेषण। नेपाली र अङ्ग्रेजीमा।',
+    'hero.privacy': 'तपाईंका विवरण तपाईंकै उपकरणमा गणना हुन्छन्, कतै पठाइँदैनन्।',
+    'f.title': 'आफ्नो पाठ सुरु गर्नुहोस्',
+    'f.name': 'पूरा नाम',
+    'f.name.ph': 'नेपाली वा English (जस्तै: राम शर्मा / Ram Sharma)',
+    'f.name.hint': 'देवनागरीमा लेख्दा नामको ध्वनि सबैभन्दा ठीक मिल्छ।',
+    'f.dob': 'जन्म मिति (ईस्वी)',
+    'f.time': 'जन्म समय',
+    'f.notime': 'मलाई जन्म समय थाहा छैन',
+    'f.place': 'जन्म स्थान',
+    'f.place.ph': 'सहरको नाम लेख्न थाल्नुहोस्',
+    'f.advanced': 'अर्को ठाउँ वा आफ्नै मान',
+    'f.offset': 'UTC अन्तर (घण्टा, जस्तै ५.७५)',
+    'f.lat': 'अक्षांश',
+    'f.lon': 'देशान्तर (पूर्व +)',
+    'f.submit': 'मेरो पाठ हेर्नुहोस्',
+    'f.offset.hint': 'नेपालमा सन् १९८६ अघि UTC+५:३० र त्यसपछि UTC+५:४५ प्रयोग भयो। डेलाइट सेभिङ्ग स्वतः लाग्दैन; जन्मका बेला लागू भएको भए अन्तर मिलाउनुहोस्।',
+    'how.1.t': 'निःशुल्क पाठ', 'how.1.d': 'जन्मअङ्क, नामाङ्क, चन्द्र राशि, नक्षत्र र अहिलेको कालखण्ड।',
+    'how.2.t': 'गहिरो पाठ', 'how.2.d': 'बहु-प्रणाली विश्लेषण, १२ महिनाको समयचित्र, लो शु ग्रिड, उपाय र मिलान।',
+    'how.3.t': '१:१ गुरु', 'how.3.d': 'आफ्नो पाठ वास्तविक गुरुलाई पठाएर व्यक्तिगत परामर्श लिनुहोस्।',
+    'foot.free': 'सुरुवाती अवधिमा सबै निःशुल्क छ।',
+    'foot.privacy': 'गणना तपाईंको ब्राउजरमै हुन्छ। केही अपलोड हुँदैन।',
+    'foot.clear': 'यो उपकरणमा सुरक्षित विवरण मेटाउनुहोस्',
+    'lang.toggle': 'English',
+
+    'tab.overview': 'सारांश', 'tab.numbers': 'अङ्क', 'tab.name': 'नाम', 'tab.chart': 'कुण्डली', 'tab.dasha': 'समयचित्र',
+    'tab.deep': 'गहिरो पाठ', 'tab.loshu': 'लो शु', 'tab.remedies': 'उपाय', 'tab.compat': 'मिलान', 'tab.guru': '१:१ गुरु',
+    'r.for': 'पाठ', 'r.you': 'तपाईं', 'r.new': 'नयाँ पाठ', 'r.print': 'PDF सुरक्षित / प्रिन्ट', 'r.sections': 'पाठका खण्ड',
+
+    'badge.launch': 'सुरुवाती अवधिमा निःशुल्क', 'badge.launch.tip': 'यो गहिरो पाठको भाग हो, सीमित समयका लागि निःशुल्क।',
+    'lock.title': 'यो सशुल्क पाठको भाग हो', 'lock.body': 'खोल्न चाहिन्छ:', 'lock.cta': 'खोल्नुहोस्',
+
+    'o.headline': 'तपाईंको शीर्षक', 'o.next': 'पूर्ण पाठका लागि अन्य ट्याब खोल्नुहोस्। ✨ चिह्न भएका ट्याब गहिरा तह हुन्, सुरुवाती अवधिमा निःशुल्क।',
+    'n.moolank': 'मूलाङ्क', 'n.bhagyank': 'भाग्याङ्क', 'n.namank': 'नामाङ्क', 'n.lifepath': 'जीवन पथ', 'n.lifepath.sub': 'पाइथागोरियन',
+    'n.moolank.exp': 'जन्म तिथिको अङ्क: तपाईं कस्तो हुनुहुन्छ, तपाईंको मूल स्वभाव।',
+    'n.bhagyank.exp': 'पूरा मितिको अङ्क: जीवनले सामान्यतया कता लैजान्छ।',
+    'n.namegroup': 'तपाईंका नामका अङ्क', 'n.namank.chaldean': 'नामाङ्क (कल्डियन)', 'n.namank.pyth': 'नामाङ्क (पाइथागोरियन)',
+    'n.soul': 'आत्मिक चाहना', 'n.soul.sub': 'स्वरबाट', 'n.pers': 'व्यक्तित्व', 'n.pers.sub': 'व्यञ्जनबाट',
+    'n.name.exp': 'भारतीय अंकशास्त्रमा कल्डियन र पश्चिमी प्रणालीमा पाइथागोरियन प्रयोग हुन्छ। प्रयोग भएका अक्षर:',
+    'n.cycles': 'तपाईंका चक्र', 'n.py': 'व्यक्तिगत वर्ष', 'n.pm': 'व्यक्तिगत महिना', 'n.pd': 'व्यक्तिगत दिन',
+    'n.cycles.exp': 'चक्र १ देखि ९ सम्म घुम्छ। यसलाई योजनाको लय मान्नुहोस्, निश्चित भविष्यवाणी होइन।',
+    'n.special': 'तपाईंको पाठका विशेष अङ्क',
+    'p.strengths': 'बल', 'p.watch': 'ध्यान दिनुपर्ने', 'p.careers': 'उपयुक्त क्षेत्र',
+
+    'c.moonsign': 'चन्द्र राशि', 'c.nakshatra': 'नक्षत्र', 'c.pada': 'पाद', 'c.asc': 'लग्न',
+    'c.nowperiod': 'हालको कालखण्ड', 'c.sub': 'अन्तर्दशा', 'c.approx': 'अनुमानित', 'c.needtime': 'जन्म समय चाहिन्छ',
+    'ch.title': 'तपाईंको जन्मकुण्डली (लाहिरी, राशि भाव)', 'ch.sign': 'राशि', 'ch.degree': 'अंश', 'ch.house': 'भाव',
+    'ch.sun': 'सूर्य', 'ch.moon': 'चन्द्र', 'ch.asc.short': 'ल', 'ch.sun.short': 'सू', 'ch.moon.short': 'चं', 'ch.center': 'राशि',
+    'ch.method': 'निरयण स्थिति, लाहिरी अयनांश', 'ch.dasha.exp': 'विंशोत्तरी दशा: चन्द्र नक्षत्रबाट गनिने १२० वर्षको ग्रह कालखण्ड प्रणाली।',
+    'ch.warn.notime': 'जन्म समय नभएकाले लग्न गणना गरिएन र चन्द्रको स्थिति अनुमानित छ।',
+    'ch.warn.nak': 'यस समयमा तपाईंको चन्द्रमा नक्षत्रको सिमानाको नजिक छ; सम्भव भए पारिवारिक अभिलेखबाट जन्म समय जाँच गर्नुहोस्।',
+    'd.mahadasha': 'महादशा', 'd.timemap': 'तपाईंका अर्को १२ महिना', 'd.month': 'महिना', 'd.period': 'ग्रह कालखण्ड',
+    'd.changed': 'अन्तर्दशा बदलिन्छ', 'd.timemap.exp': 'प्रत्येक महिनाको व्यक्तिगत महिना अङ्क र महिनाको बीचमा चलिरहेको महादशा / अन्तर्दशा।',
+    'd.antar': 'उप-कालखण्ड (अन्तर्दशा)', 'd.from': 'देखि', 'd.to': 'सम्म', 'd.life': 'जीवनका कालखण्ड (महादशा)', 'd.years': 'वर्ष',
+
+    'nm.none': 'नामको ध्वनि विश्लेषण हेर्न आफ्नो नाम थप्नुहोस्।', 'nm.first': 'तपाईंको नामको पहिलो ध्वनि', 'nm.sound': 'ध्वनि', 'nm.lord': 'स्वामी',
+    'nm.nomatch': 'यो पहिलो ध्वनि परम्परागत १०८ अक्षरको तालिकामा पर्दैन।',
+    'nm.ambig': 'अङ्ग्रेजी हिज्जेले एकभन्दा बढी ध्वनि जनाउन सक्छ (जस्तै मृदु र कठोर त, द, न)। ठीक नतिजाका लागि नाम देवनागरीमा लेख्नुहोस्।',
+    'nm.tip.dev': 'सुझाव: देवनागरीमा लेख्दा सबैभन्दा ठीक मिलान आउँछ।',
+    'nm.match.yes': 'तपाईंको नाम आफ्नै जन्म नक्षत्रको ध्वनिबाट सुरु हुन्छ।',
+    'nm.match.no': 'तपाईंको नाम जन्म नक्षत्रको ध्वनिबाट सुरु हुँदैन। यो सामान्य कुरा हो; एउटा दृष्टिकोण मात्र मान्नुहोस्।',
+    'nm.breakdown': 'ध्वनि अनुसार', 'nm.breakdown.exp': 'परम्परा अनुसार नाम-नक्षत्र पहिलो ध्वनिले मात्र तोक्छ। पछिका ध्वनि जानकारीका लागि देखाइएका हुन्।',
+
+    'x.tally': 'कुन ग्रहको आवाज सबैभन्दा बलियो', 'x.tally.exp': 'प्रत्येक ग्रहले तपाईंको अङ्क, चन्द्र नक्षत्र, लग्न वा हालको महादशा कति पटक शासन गर्छ भन्ने गणना।',
+    'x.note': 'यी निष्कर्ष तपाईंकै अङ्क र कुण्डलीबाट पारदर्शी नियमले बनेका हुन्। आत्मचिन्तनका सङ्केत मानेर हेर्नुहोस्।',
+
+    'ls.title': 'तपाईंको लो शु ग्रिड', 'ls.exp': 'जन्ममितिका अङ्क र मूलाङ्क, भाग्याङ्क ३x३ ग्रिडमा राखिएका छन्।',
+    'ls.missing': 'नभएका अङ्क', 'ls.none': 'कुनै अङ्क छुटेको छैन।', 'ls.missing.exp': 'नभएको अङ्कले सचेत रूपमा विकास गर्न लायक गुण देखाउँछ, कमजोरी होइन।',
+    'ls.repeated': 'धेरै दोहोरिएका अङ्क', 'ls.lines': 'पूर्ण रेखा', 'ls.nolines': 'तपाईंको ग्रिडमा कुनै पूर्ण रेखा छैन।',
+
+    'rm.intro': 'तपाईंको पाठमा सबैभन्दा महत्त्वपूर्ण ग्रहका लागि परम्परागत, ऐच्छिक सुझाव।',
+    'rm.day': 'वार', 'rm.colors': 'रङ', 'rm.mantra': 'मन्त्र', 'rm.daan': 'दान', 'rm.rudraksha': 'रुद्राक्ष', 'rm.mukhi': 'मुखी', 'rm.gem': 'रत्न',
+    'rm.shop': 'रुद्राक्ष पसल हेर्नुहोस्',
+
+    'cp.title': 'अर्को व्यक्तिसँग तुलना', 'cp.intro': 'उनको जन्म मिति राख्नुहोस्। जन्म समयले चन्द्र राशि अझ ठीक बनाउँछ।',
+    'cp.go': 'तुलना गर्नुहोस्', 'cp.result': 'मिलान', 'cp.uncertain': 'एक व्यक्तिको जन्म समय नभएकाले चन्द्र राशिको तुलना बदलिन सक्छ।',
+    'cp.exp': 'अङ्कका ग्रहको मित्रता र चन्द्र राशिको दूरीबाट बनेको सरल अङ्क। पूर्ण अष्टकूट मिलानका लागि गुरु चाहिन्छ।',
+    'cp.rel.same': 'एउटै राशि', 'cp.rel.adjacent': 'छिमेकी राशि (मिश्रित)', 'cp.rel.good': 'सहयोगी कोण', 'cp.rel.neutral': 'सामान्य कोण',
+    'cp.rel.excellent': 'अति सामञ्जस्य कोण', 'cp.rel.challenging': 'चुनौतीपूर्ण कोण', 'cp.rel.opposite': 'विपरीत राशि (आकर्षक, सन्तुलन चाहिने)',
+    'rel.same': 'एउटै ग्रह', 'rel.friend': 'मित्र', 'rel.neutral': 'सम', 'rel.enemy': 'विरोधी',
+
+    'g.title': 'वास्तविक गुरुसँग कुरा (१:१)', 'g.intro': 'व्यक्तिगत परामर्शका लागि आफ्नो पाठ गुरुलाई पठाउनुहोस्। के बुझ्न चाहनुहुन्छ भन्नुहोस्।',
+    'g.topic': 'विषय', 'g.when': 'मन पर्ने समय', 'g.when.ph': 'जस्तै: सप्ताहन्त, साँझ नेपाली समय', 'g.contact': 'तपाईंको सम्पर्क (फोन / इमेल)', 'g.contact.ph': 'हामीले कसरी सम्पर्क गरौं?',
+    'g.question': 'तपाईंको प्रश्न',
+    'g.topic.career': 'करियर र धन', 'g.topic.relationship': 'सम्बन्ध र विवाह', 'g.topic.health': 'स्वास्थ्य-कल्याण (चिकित्सा सल्लाह होइन)',
+    'g.topic.name': 'नाम र हिज्जे', 'g.topic.timing': 'समय र मुहूर्त', 'g.topic.spiritual': 'आध्यात्मिक मार्ग',
+    'g.send.wa': 'WhatsApp मा पठाउनुहोस्', 'g.send.mail': 'इमेलबाट पठाउनुहोस्', 'g.free': 'सुरुवाती अवधिमा निःशुल्क।',
+    'g.msg.hello': 'नमस्ते, म १:१ परामर्श लिन चाहन्छु।', 'g.msg.subject': 'जन्मांक १:१ गुरु अनुरोध', 'g.msg.name': 'नाम',
+
+    'err.date': 'कृपया सही जन्म मिति राख्नुहोस्।', 'err.time': 'कृपया जन्म समय राख्नुहोस् वा "थाहा छैन" मा टिक लगाउनुहोस्।',
+    'err.place': 'कृपया स्थान छान्नुहोस् वा अक्षांश र देशान्तर राख्नुहोस्।', 'err.offset': 'कृपया सही UTC अन्तर राख्नुहोस्।',
+  },
+};
+
+let lang = 'en';
+try {
+  const saved = localStorage.getItem(LANG_KEY);
+  lang = saved === 'ne' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('ne') ? 'ne' : 'en');
+} catch { /* ignore */ }
+
+export const DICT = D;
+export const getLang = () => lang;
+export function setLang(l) {
+  lang = l === 'ne' ? 'ne' : 'en';
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* ignore */ }
+}
+export const t = (key) => D[lang][key] ?? D.en[key] ?? key;
+export const monthName = (i) => MONTHS[lang][i];
+
+export function applyStatic() {
+  document.documentElement.lang = lang;
+  document.title = t('app.title');
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+}
