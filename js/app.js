@@ -4,6 +4,7 @@ import { startCheckout } from './payments.js';
 import { t, setLang, getLang, applyStatic, monthName } from './i18n.js';
 import { CITIES, cityLabel, findCityByLabel } from '../lib/cities.js';
 import { buildReading, buildCompatibility, validateInput, defaultOffset } from '../lib/reading.js';
+import { adToBs, bsToAd, bsDaysInMonth, isValidBs, BS_MONTHS, BS_MIN, BS_MAX } from '../lib/bs.js';
 import { buildForecast } from '../lib/forecast.js';
 import { buildInsights } from '../lib/insights.js';
 import { PLANETS, RASHIS, NAKSHATRAS } from '../lib/data.js';
@@ -319,6 +320,10 @@ const RENDER = {
   compat: renderCompat, guru: renderGuru,
 };
 
+function bornLine(r) {
+  const i = r.input; const b = adToBs(i.year, i.month, i.day);
+  return `<div class="muted">${esc(t('r.born'))}: ${esc(adText({ year: i.year, month: i.month, day: i.day }))} AD${b ? ' · ' + esc(bsText(b)) + ' BS' : ''}</div>`;
+}
 function renderResults() {
   const r = state.reading;
   const box = $('#results');
@@ -335,10 +340,67 @@ function renderResults() {
   }).join('');
   const printBtn = hasAccess('print')
     ? `<button class="btn ghost" data-action="print">🖨 ${esc(t('r.print'))}${featureState('print') === 'launch-free' ? ' ✨' : ''}</button>` : '';
-  box.innerHTML = `<div class="results-head"><div><div class="muted">${esc(t('r.for'))}</div><h2>${esc(r.input.name || t('r.you'))}</h2></div>
+  box.innerHTML = `<div class="results-head"><div><div class="muted">${esc(t('r.for'))}</div><h2>${esc(r.input.name || t('r.you'))}</h2>${bornLine(r)}</div>
       <div class="head-actions">${printBtn}<button class="btn ghost" data-action="reset">${esc(t('r.new'))}</button></div></div>
     <nav class="tabs" role="tablist" aria-label="${esc(t('r.sections'))}">${tabs}</nav>${panels}
     <p class="disclaimer">${esc(DISCLAIMER[L()])}</p>`;
+}
+
+// ---------------------------------------------------------------- AD / BS date input
+const MODE_KEY = 'jm_dobmode';
+const npDigits = (v) => (L() === 'ne' ? String(v).replace(/\d/g, (d) => '०१२३४५६७८९'[d]) : String(v));
+const bsText = (b) => `${npDigits(b.day)} ${BS_MONTHS[b.month - 1][L()]} ${npDigits(b.year)}`;
+const adText = (a) => `${npDigits(a.day)} ${monthName(a.month - 1)} ${npDigits(a.year)}`;
+function getMode() { try { return localStorage.getItem(MODE_KEY) === 'bs' ? 'bs' : 'ad'; } catch { return 'ad'; } }
+function fillBsMonths() {
+  const sel = $('#f-bsm'); const cur = sel.value;
+  sel.innerHTML = `<option value=""></option>` + BS_MONTHS.map((m, i) => `<option value="${i + 1}">${esc(m[L()])}</option>`).join('');
+  sel.value = cur;
+}
+function fillBsDays() {
+  const y = parseInt($('#f-bsy').value, 10); const m = parseInt($('#f-bsm').value, 10);
+  const sel = $('#f-bsd'); const cur = sel.value;
+  const n = (y >= BS_MIN && y <= BS_MAX && m) ? bsDaysInMonth(y, m) : 32;
+  sel.innerHTML = `<option value=""></option>` + Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${npDigits(i + 1)}</option>`).join('');
+  sel.value = cur && parseInt(cur, 10) <= n ? cur : '';
+}
+function readAdInput() {
+  const v = $('#f-dob').value; if (!v) return null;
+  const [y, m, d] = v.split('-').map(Number); return { year: y, month: m, day: d };
+}
+function updateConv() {
+  const out = $('#dob-conv'); const mode = getMode();
+  if (mode === 'ad') {
+    const a = readAdInput(); const b = a && adToBs(a.year, a.month, a.day);
+    out.textContent = !a ? '' : b ? `${t('f.conv.bs')} ${bsText(b)}` : t('f.bs.range');
+  } else {
+    const y = parseInt($('#f-bsy').value, 10); const m = parseInt($('#f-bsm').value, 10); const d = parseInt($('#f-bsd').value, 10);
+    if (!y && !m && !d) { out.textContent = ''; return; }
+    const a = isValidBs(y, m, d) ? bsToAd(y, m, d) : null;
+    out.textContent = a ? `${t('f.conv.ad')} ${adText(a)}` : (y && (y < BS_MIN || y > BS_MAX) ? t('f.bs.range') : '');
+  }
+}
+function bsFieldsFromAd() {
+  const a = readAdInput(); const b = a && adToBs(a.year, a.month, a.day);
+  $('#f-bsy').value = b ? b.year : ''; fillBsDays();
+  $('#f-bsm').value = b ? b.month : ''; fillBsDays(); $('#f-bsd').value = b ? b.day : '';
+}
+function bsChanged() {
+  fillBsDays();
+  const y = parseInt($('#f-bsy').value, 10); const m = parseInt($('#f-bsm').value, 10); const d = parseInt($('#f-bsd').value, 10);
+  const a = isValidBs(y, m, d) ? bsToAd(y, m, d) : null;
+  $('#f-dob').value = a ? `${a.year}-${String(a.month).padStart(2, '0')}-${String(a.day).padStart(2, '0')}` : '';
+  updateConv();
+  $('#f-dob').dispatchEvent(new Event('change'));
+}
+function setMode(mode, persist = true) {
+  if (persist) { try { localStorage.setItem(MODE_KEY, mode); } catch { /* ignore */ } }
+  const bs = mode === 'bs';
+  $('#mode-ad').classList.toggle('on', !bs); $('#mode-bs').classList.toggle('on', bs);
+  $('#mode-ad').setAttribute('aria-pressed', String(!bs)); $('#mode-bs').setAttribute('aria-pressed', String(bs));
+  $('#f-dob').hidden = bs; $('#bs-fields').hidden = !bs;
+  if (bs) bsFieldsFromAd();
+  updateConv();
 }
 
 // ---------------------------------------------------------------- form
@@ -387,6 +449,7 @@ function restoreInput() {
     $('#f-name').value = i.name || '';
     $('#f-name-ne').value = i.nameNe || '';
     if (Number.isInteger(i.year)) $('#f-dob').value = `${i.year}-${String(i.month).padStart(2, '0')}-${String(i.day).padStart(2, '0')}`;
+    bsFieldsFromAd(); updateConv();
     $('#f-notime').checked = i.timeKnown === false;
     if (i.timeKnown !== false && Number.isInteger(i.hour)) $('#f-time').value = `${String(i.hour).padStart(2, '0')}:${String(i.minute).padStart(2, '0')}`;
     $('#f-place').value = i.place || '';
@@ -449,6 +512,7 @@ function onResultsSubmit(ev) {
 
 function rerenderAll() {
   applyStatic();
+  fillBsMonths(); fillBsDays(); bsFieldsFromAd(); updateConv();
   populateCities();
   renderResults();
 }
@@ -456,14 +520,20 @@ function rerenderAll() {
 function init() {
   applyStatic();
   populateCities();
+  fillBsMonths(); fillBsDays();
   restoreInput();
+  setMode(getMode(), false);
+  $('#mode-ad').addEventListener('click', () => setMode('ad'));
+  $('#mode-bs').addEventListener('click', () => setMode('bs'));
+  $('#f-bsy').addEventListener('input', bsChanged); $('#f-bsm').addEventListener('change', bsChanged); $('#f-bsd').addEventListener('change', bsChanged);
+  $('#f-dob').addEventListener('input', () => { if (getMode() === 'ad') { bsFieldsFromAd(); updateConv(); } });
   $('#lang-toggle').addEventListener('click', () => { setLang(L() === 'en' ? 'ne' : 'en'); rerenderAll(); });
   $('#f-notime').addEventListener('change', syncTimeField);
   $('#f-place').addEventListener('change', (e) => applyCity(findCityByLabel(e.target.value)));
   $('#f-dob').addEventListener('change', () => applyCity(findCityByLabel($('#f-place').value)));
   $('#clear-saved').addEventListener('click', () => {
     try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
-    $('#reading-form').reset(); state.reading = null; renderResults();
+    $('#reading-form').reset(); state.reading = null; renderResults(); bsFieldsFromAd(); updateConv();
     $('#f-place').value = cityLabel(CITIES[0], L()); applyCity(CITIES[0]);
   });
   $('#reading-form').addEventListener('submit', onSubmit);

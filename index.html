@@ -43,11 +43,21 @@
       <input id="f-name-ne" type="text" lang="ne" autocomplete="off" data-i18n-ph="f.nameNe.ph">
       <p class="hint" data-i18n="f.name.hint"></p>
 
-      <div class="row">
-        <div>
-          <label for="f-dob"><span data-i18n="f.dob">Date of birth (AD)</span></label>
-          <input id="f-dob" type="date" required min="1800-01-01" max="2100-12-31">
+      <div class="dob-block">
+        <label for="f-dob"><span data-i18n="f.dob">Date of birth</span></label>
+        <div class="seg" role="group" aria-label="Calendar">
+          <button type="button" id="mode-ad" class="on" aria-pressed="true">AD <small data-i18n="f.mode.ad">(ईस्वी)</small></button>
+          <button type="button" id="mode-bs" aria-pressed="false">BS <small data-i18n="f.mode.bs">(बि.सं.)</small></button>
         </div>
+        <input id="f-dob" type="date" required min="1800-01-01" max="2100-12-31">
+        <div id="bs-fields" class="row3" hidden>
+          <div><label for="f-bsy" class="sub" data-i18n="f.bs.y">Year (BS)</label><input id="f-bsy" type="number" inputmode="numeric" min="1976" max="2084" placeholder="2054"></div>
+          <div><label for="f-bsm" class="sub" data-i18n="f.bs.m">Month</label><select id="f-bsm"></select></div>
+          <div><label for="f-bsd" class="sub" data-i18n="f.bs.d">Day</label><select id="f-bsd"></select></div>
+        </div>
+        <p class="hint" id="dob-conv" aria-live="polite"></p>
+      </div>
+      <div class="row">
         <div>
           <label for="f-time"><span data-i18n="f.time">Time of birth</span></label>
           <input id="f-time" type="time">
