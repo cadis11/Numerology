@@ -65,9 +65,13 @@
       </div>
       <label class="check"><input id="f-notime" type="checkbox"> <span data-i18n="f.notime">I do not know my birth time</span></label>
 
-      <label for="f-place"><span data-i18n="f.place">Place of birth</span></label>
+      <label for="f-place"><span data-i18n="f.place">Birth city / town</span> <span class="muted" data-i18n="f.optional">(optional)</span></label>
       <input id="f-place" type="text" list="cities" autocomplete="off" data-i18n-ph="f.place.ph">
       <datalist id="cities"></datalist>
+      <label for="f-district"><span data-i18n="f.district">Birth district (Nepal)</span> <span class="muted" data-i18n="f.optional">(optional)</span></label>
+      <input id="f-district" type="text" list="districts" autocomplete="off" data-i18n-ph="f.district.ph">
+      <datalist id="districts"></datalist>
+      <p class="hint" id="place-hint" data-i18n="f.place.hint"></p>
 
       <details class="adv">
         <summary data-i18n="f.advanced">Other place or custom values</summary>

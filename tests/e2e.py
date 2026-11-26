@@ -26,7 +26,7 @@ try:
         page.on('pageerror', lambda e: problems.append(f'pageerror: {e}'))
         page.goto('http://localhost:8765/index.html')
         page.fill('#f-name', 'Sanjay Sample')
-        page.fill('#f-dob', '1990-06-15')
+        page.fill('#f-dob', '1990-06-15'); page.fill('#f-place', 'Kathmandu (NP)'); page.dispatch_event('#f-place', 'change')
         page.fill('#f-time', '08:30')
         page.screenshot(path=str(shots / '01_form.png'), full_page=True)
         page.click('button[type=submit]')

@@ -4,6 +4,7 @@ import { startCheckout } from './payments.js';
 import { t, setLang, getLang, applyStatic, monthName } from './i18n.js';
 import { CITIES, cityLabel, findCityByLabel } from '../lib/cities.js';
 import { buildReading, buildCompatibility, validateInput, defaultOffset } from '../lib/reading.js';
+import { DISTRICTS, districtLabel, findDistrictByLabel } from '../lib/districts.js';
 import { adToBs, bsToAd, bsDaysInMonth, isValidBs, BS_MONTHS, BS_MIN, BS_MAX } from '../lib/bs.js';
 import { buildForecast } from '../lib/forecast.js';
 import { buildInsights } from '../lib/insights.js';
@@ -320,9 +321,13 @@ const RENDER = {
   compat: renderCompat, guru: renderGuru,
 };
 
+function placeText(i) {
+  const d = findDistrictByLabel(i.district || ''); const c = findCityByLabel(i.place || '');
+  return [c ? cityLabel(c, L()) : i.place, d ? d[L()] : i.district].filter(Boolean).join(' · ');
+}
 function bornLine(r) {
   const i = r.input; const b = adToBs(i.year, i.month, i.day);
-  return `<div class="muted">${esc(t('r.born'))}: ${esc(adText({ year: i.year, month: i.month, day: i.day }))} AD${b ? ' · ' + esc(bsText(b)) + ' BS' : ''}</div>`;
+  return `<div class="muted">${esc(t('r.born'))}: ${esc(adText({ year: i.year, month: i.month, day: i.day }))} AD${b ? ' · ' + esc(bsText(b)) + ' BS' : ''}</div>${placeText(i) ? `<div class="muted">${esc(placeText(i))}</div>` : ''}`;
 }
 function renderResults() {
   const r = state.reading;
@@ -416,7 +421,7 @@ function readForm() {
     name, nameNe, year: y, month: m, day: d, timeKnown,
     hour: timeKnown ? hh : 12, minute: timeKnown ? mm : 0,
     offsetHours: parseFloat($('#f-offset').value), lat: parseFloat($('#f-lat').value), lon: parseFloat($('#f-lon').value),
-    place: $('#f-place').value.trim(),
+    place: $('#f-place').value.trim(), district: $('#f-district').value.trim(),
   };
 }
 
@@ -427,16 +432,24 @@ function showErrors(errors) {
   box.textContent = errors.map((e) => t(`err.${e}`)).join(' ');
 }
 
-function applyCity(city) {
-  if (!city) return;
-  $('#f-lat').value = city.lat; $('#f-lon').value = city.lon;
+/** City wins if given (more specific); otherwise the district headquarters; otherwise leave the fields as they are. */
+function applyPlace() {
+  const city = findCityByLabel($('#f-place').value);
+  const dist = findDistrictByLabel($('#f-district').value);
+  const src = city ? { lat: city.lat, lon: city.lon, country: city.country, offset: city.offset, name: cityLabel(city, L()) }
+    : dist ? { lat: dist.lat, lon: dist.lon, country: 'NP', offset: 5.75, name: `${dist.hq}, ${dist[L()]}` } : null;
+  const note = $('#place-hint');
+  if (!src) { if (note) note.textContent = t('f.place.hint'); return; }
+  $('#f-lat').value = src.lat; $('#f-lon').value = src.lon;
   const y = parseInt(($('#f-dob').value || '').slice(0, 4), 10);
-  const off = Number.isFinite(y) ? defaultOffset(city.country, y) : null;
-  $('#f-offset').value = off ?? city.offset;
+  const off = Number.isFinite(y) ? defaultOffset(src.country, y) : null;
+  $('#f-offset').value = off ?? src.offset;
+  if (note) note.textContent = `${t('f.place.used')} ${src.name} (${Number(src.lat).toFixed(2)}°, ${Number(src.lon).toFixed(2)}°)`;
 }
 
 function populateCities() {
   $('#cities').innerHTML = CITIES.map((c) => `<option value="${esc(cityLabel(c, L()))}"></option>`).join('');
+  $('#districts').innerHTML = DISTRICTS.map((d) => `<option value="${esc(districtLabel(d, L()))}"></option>`).join('');
 }
 
 function saveInput(i) {
@@ -452,7 +465,7 @@ function restoreInput() {
     bsFieldsFromAd(); updateConv();
     $('#f-notime').checked = i.timeKnown === false;
     if (i.timeKnown !== false && Number.isInteger(i.hour)) $('#f-time').value = `${String(i.hour).padStart(2, '0')}:${String(i.minute).padStart(2, '0')}`;
-    $('#f-place').value = i.place || '';
+    $('#f-place').value = i.place || ''; $('#f-district').value = i.district || '';
     ['offset', 'lat', 'lon'].forEach((k) => { const v = i[k === 'offset' ? 'offsetHours' : k]; if (Number.isFinite(v)) $(`#f-${k}`).value = v; });
     syncTimeField();
   } catch { /* ignore */ }
@@ -510,9 +523,16 @@ function onResultsSubmit(ev) {
   }
 }
 
+function relabelPlace() {
+  const c = findCityByLabel($('#f-place').value); if (c) $('#f-place').value = cityLabel(c, L());
+  const d = findDistrictByLabel($('#f-district').value); if (d) $('#f-district').value = districtLabel(d, L());
+  applyPlace();
+}
+
 function rerenderAll() {
   applyStatic();
   fillBsMonths(); fillBsDays(); bsFieldsFromAd(); updateConv();
+  relabelPlace();
   populateCities();
   renderResults();
 }
@@ -529,21 +549,18 @@ function init() {
   $('#f-dob').addEventListener('input', () => { if (getMode() === 'ad') { bsFieldsFromAd(); updateConv(); } });
   $('#lang-toggle').addEventListener('click', () => { setLang(L() === 'en' ? 'ne' : 'en'); rerenderAll(); });
   $('#f-notime').addEventListener('change', syncTimeField);
-  $('#f-place').addEventListener('change', (e) => applyCity(findCityByLabel(e.target.value)));
-  $('#f-dob').addEventListener('change', () => applyCity(findCityByLabel($('#f-place').value)));
+  $('#f-place').addEventListener('change', applyPlace);
+  $('#f-district').addEventListener('change', applyPlace);
+  $('#f-dob').addEventListener('change', applyPlace);
   $('#clear-saved').addEventListener('click', () => {
     try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
     $('#reading-form').reset(); state.reading = null; renderResults(); bsFieldsFromAd(); updateConv();
-    $('#f-place').value = cityLabel(CITIES[0], L()); applyCity(CITIES[0]);
+    applyPlace();
   });
   $('#reading-form').addEventListener('submit', onSubmit);
   $('#results').addEventListener('click', onResultsClick);
   $('#results').addEventListener('submit', onResultsSubmit);
-  if (!$('#f-place').value) {
-    const ktm = CITIES[0];
-    $('#f-place').value = cityLabel(ktm, L());
-  }
-  if (!$('#f-offset').value) applyCity(findCityByLabel($('#f-place').value));
+  applyPlace();
 }
 
 init();

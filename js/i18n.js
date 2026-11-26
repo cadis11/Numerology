@@ -23,7 +23,7 @@ const D = {
     'f.dob': 'Date of birth', 'f.mode.ad': '(Gregorian)', 'f.mode.bs': '(Nepali)', 'f.bs.y': 'Year (BS)', 'f.bs.m': 'Month', 'f.bs.d': 'Day', 'f.conv.ad': 'In AD (English calendar):', 'f.conv.bs': 'In BS (Nepali calendar):', 'f.bs.range': 'BS dates are supported from 1976 to 2084 (AD 1919 to 2028).', 'r.born': 'Born',
     'f.time': 'Time of birth',
     'f.notime': 'I do not know my birth time',
-    'f.place': 'Place of birth',
+    'f.place': 'Birth city / town', 'f.district': 'Birth district (Nepal)', 'f.district.ph': 'e.g. Kaski, Jhapa, Dolakha', 'f.place.hint': 'Fill the city, the district, or both. With both, the city is used for the exact location; with only a district, its headquarters is used.', 'f.place.used': 'Location used:',
     'f.place.ph': 'Start typing a city',
     'f.advanced': 'Other place or custom values',
     'f.offset': 'UTC offset (hours, e.g. 5.75)',
@@ -112,7 +112,7 @@ const D = {
     'g.msg.hello': 'Namaste, I would like a 1:1 session.', 'g.msg.subject': 'Ankjyoti 1:1 guru request', 'g.msg.name': 'Name',
 
     'err.date': 'Please enter a valid date of birth.', 'err.time': 'Please enter your birth time or tick "I do not know".',
-    'err.place': 'Please choose a place or enter latitude and longitude.', 'err.offset': 'Please enter a valid UTC offset.',
+    'err.place': 'Please choose a city or a district, or enter latitude and longitude.', 'err.offset': 'Please enter a valid UTC offset.',
   },
   ne: {
     'app.title': 'अङ्कज्योति · अंक र वैदिक ज्योतिष',
@@ -130,7 +130,7 @@ const D = {
     'f.dob': 'जन्म मिति', 'f.mode.ad': '(ईस्वी)', 'f.mode.bs': '(बि.सं.)', 'f.bs.y': 'साल (बि.सं.)', 'f.bs.m': 'महिना', 'f.bs.d': 'गते', 'f.conv.ad': 'ईस्वी सम्वतमा:', 'f.conv.bs': 'विक्रम सम्वतमा:', 'f.bs.range': 'बि.सं. १९७६ देखि २०८४ (ई.सं. १९१९ देखि २०२८) सम्मको मिति मिल्छ।', 'r.born': 'जन्म',
     'f.time': 'जन्म समय',
     'f.notime': 'मलाई जन्म समय थाहा छैन',
-    'f.place': 'जन्म स्थान',
+    'f.place': 'जन्म सहर / बजार', 'f.district': 'जन्म जिल्ला (नेपाल)', 'f.district.ph': 'जस्तै: कास्की, झापा, दोलखा', 'f.place.hint': 'सहर, जिल्ला वा दुवै भर्न सक्नुहुन्छ। दुवै भरेमा सहरलाई ठ्याक्कै स्थानका लागि लिइन्छ; जिल्ला मात्र भए जिल्लाको सदरमुकाम लिइन्छ।', 'f.place.used': 'प्रयोग भएको स्थान:',
     'f.place.ph': 'सहरको नाम लेख्न थाल्नुहोस्',
     'f.advanced': 'अर्को ठाउँ वा आफ्नै मान',
     'f.offset': 'UTC अन्तर (घण्टा, जस्तै ५.७५)',
@@ -219,7 +219,7 @@ const D = {
     'g.msg.hello': 'नमस्ते, म १:१ परामर्श लिन चाहन्छु।', 'g.msg.subject': 'अङ्कज्योति १:१ गुरु अनुरोध', 'g.msg.name': 'नाम',
 
     'err.date': 'कृपया सही जन्म मिति राख्नुहोस्।', 'err.time': 'कृपया जन्म समय राख्नुहोस् वा "थाहा छैन" मा टिक लगाउनुहोस्।',
-    'err.place': 'कृपया स्थान छान्नुहोस् वा अक्षांश र देशान्तर राख्नुहोस्।', 'err.offset': 'कृपया सही UTC अन्तर राख्नुहोस्।',
+    'err.place': 'कृपया सहर वा जिल्ला छान्नुहोस्, वा अक्षांश र देशान्तर राख्नुहोस्।', 'err.offset': 'कृपया सही UTC अन्तर राख्नुहोस्।',
   },
 };
 
